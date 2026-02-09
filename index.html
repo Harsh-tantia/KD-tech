@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>thecaliray</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo-details">
+            <div class="logo_name">thecaliray</div>
+            <i class='bx bx-menu' id="btn"></i>
+        </div>
+        <ul class="nav-list">
+            <li> <i class='bx bx-search'></i> <input type="text"> <span class="tooltip"></span> </li>
+            <li>
+    <a href="#">
+        <i class='bx bx-home'></i>
+        <span class="links_name">Home</span>
+    </a>
+    <span class="tooltip">Home</span>
+</li>
+
+<li>
+    <a href="#">
+        <i class='bx bx-info-circle'></i>
+        <span class="links_name">About</span>
+    </a>
+    <span class="tooltip">About</span>
+</li>
+
+<li>
+    <a href="#">
+        <i class='bx bx-grid'></i>
+        <span class="links_name">Menu Grid</span>
+    </a>
+    <span class="tooltip">Menu Grid</span>
+</li>
+
+<li>
+    <a href="#">
+        <i class='bx bx-envelope'></i>
+        <span class="links_name">Contact</span>
+    </a>
+    <span class="tooltip">Contact</span>
+</li><li class="action-btn cart">
+    <a href="#">
+        <i class='bx bx-cart'></i>
+        <span class="links_name">Cart</span>
+    </a>
+    <span class="tooltip">Cart</span>
+</li>
+
+<li class="action-btn reserve">
+    <a href="#">
+        <i class='bx bx-calendar'></i>
+        <span class="links_name">Reserve Table</span>
+    </a>
+    <span class="tooltip">Reserve</span>
+</li>
+            
+        </ul>
+    </div>
+  <section class="home-section">
+    <img src="logo.svg" alt="Logo" class="dashboard-logo">
+
+    <div class="banner">
+        <div class="banner-content">
+            <h1 class="hero-title slideinup">COLORFUL & CRUNCHY <br> VEGETABLE SALADS DAILY HEALTH</h1>
+            <p>Fresh, organic, and eco-friendly meals made with love.</p>
+            <div class="hero-buttons">
+                <button class="btn order">ORDER NOW ↗</button>
+                <button class="btn contact">CONTACT US ↗</button>
+            </div>
+        </div>
+
+        <div class="right-circle-wrapper">
+            <div class="yellow-border-circle">
+                <img src="banner1.jpg" id="main-dish-img" alt="Main Dish">
+            </div>
+        </div>
+
+        <div class="bottom-thumbnails">
+            <div class="thumb active" data-src="banner1.jpg"><img src="banner1.jpg"></div>
+            <div class="thumb" data-src="banner2.jpg"><img src="banner2.jpg"></div>
+            <div class="thumb dotted" data-src="banner3.jpg"><img src="banner3.jpg"></div>
+        </div>
+    </div>
+</section>
+
+<section class="category-section">
+   <div class="category-header">
+    <span class="sub-title">Food Category</span>
+    <h2 class="main-title">
+        Browse Fast Foods <span>Category</span>
+        <div class="title-underline">
+            <img src="title-shape.png" alt="underline">
+        </div>
+    </h2>
+</div>
+
+    <div class="category-container">
+        <button class="nav-btn prev"><i class='bx bx-left-arrow-alt'></i></button>
+
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="card-img">
+                    <img src="category_1.png" alt="Crispy Chicken">
+                </div>
+                <h3>Dominos Pizza</h3>
+                <p>25 Items Available</p>
+            </div>
+
+            <div class="category-card">
+                <div class="card-img">
+                    <img src="category_2.png" alt="Combo Foods">
+                </div>
+                <h3>Grill Chicken</h3>
+                <p>25 Items Available</p>
+            </div>
+
+            <div class="category-card">
+                <div class="card-img">
+                    <img src="category_3.png" alt="Dominos Pizza">
+                </div>
+                <h3>Delicious Burger</h3>
+                <p>25 Items Available</p>
+            </div>
+
+            <div class="category-card">
+                <div class="card-img">
+                    <img src="category_4.png" alt="Grill Chicken">
+                </div>
+                <h3>Delicious Burger</h3>
+                <p>22 Items Available</p>
+            </div>
+
+            <div class="category-card">
+                <div class="card-img">
+                    <img src="category_5.png" alt="Delicious Burger">
+                </div>
+                <h3>Crispy Chicken</h3>
+                <p>23 Items Available</p>
+            </div>            
+        </div>
+
+        <button class="nav-btn next"><i class='bx bx-right-arrow-alt'></i></button>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="about-container">
+        
+        <div class="about-images">
+            <img src="pizza.png" alt="Pizza" class="main-pizza wavy" id="pizza-spin-target">
+        </div>
+
+        <div class="about-content">
+            <span class="about-sub-title">ABOUT OUR RESTAURANT</span>
+            <h2 class="about-main-title">WE INVITE YOU TO VISIT OUR FAST FOOD <span>RESTAURANT</span></h2>
+            
+            <p class="about-description">
+                At the heart of our kitchen are bold flavors, high-quality 
+                ingredients, and a commitment to consistency. From juicy 
+                burgers, crispy fries, and cheesy pizzas to spicy wraps 
+                and refreshing drinks, every item on our menu is made to 
+                order and packed with taste.
+            </p>
+            
+            <div class="owner-block">
+                <h4 class="owner-name">Parvez Hossain Imon</h4>
+                <p class="owner-title">Restaurant owner</p>
+            </div>
+
+            <button class="btn-red-shape">Visit Our Restaurant</button>
+        </div>
+        
+    </div>
+</section>
+
+<section class="delicious-section">
+    <div class="category-header">
+        <span class="sub-title">Food Category</span>
+        <h2 class="main-title">Our Delicious Fast <span>Foods</span></h2>
+        <div class="title-underline">
+            <img src="title-shape.png" alt="underline">
+        </div>
+    </div>
+
+    <div class="fastfood-grid">
+        <div class="food-card">
+            <div class="food-image-box">
+                <img src="product_1.webp" alt="Fry Chicken Ball">
+                <div class="food-price">$177.85</div>
+                
+                <div class="side-actions">
+                    <button><i class='bx bx-heart'></i></button>
+                    <button><i class='bx bx-cart'></i></button>
+                    <button><i class='bx bx-show'></i></button>
+                </div>
+            </div>
+            <div class="food-info">
+                <h3>Fry Chicken Ball</h3>
+                <p>At the heart of our kitchen are bold flavors, high-quality ingredients</p>
+            </div>
+        </div>
+
+        <div class="fastfood-grid">
+        <div class="food-card">
+            <div class="food-image-box">
+                <img src="product_2.webp" alt="Fry Chicken Ball">
+                <div class="food-price">$87.85</div>
+                
+                <div class="side-actions">
+                    <button><i class='bx bx-heart'></i></button>
+                    <button><i class='bx bx-cart'></i></button>
+                    <button><i class='bx bx-show'></i></button>
+                </div>
+            </div>
+            <div class="food-info">
+                <h3>Delicious Burger</h3>
+                <p>The soul of our kitchen: bold flavors, high-quality ingredients</p>
+            </div>
+        </div>
+
+        <div class="fastfood-grid">
+        <div class="food-card">
+            <div class="food-image-box">
+                <img src="product_3.webp" alt="Fry Chicken Ball">
+                <div class="food-price">$27.85</div>
+                
+                <div class="side-actions">
+                    <button><i class='bx bx-heart'></i></button>
+                    <button><i class='bx bx-cart'></i></button>
+                    <button><i class='bx bx-show'></i></button>
+                </div>
+            </div>
+            <div class="food-info">
+                <h3>Solo Snack Pack</h3>
+                <p>Our kitchen thrives on bold flavors and premium ingredients</p>
+            </div>
+        </div>
+
+        <div class="fastfood-grid">
+        <div class="food-card">
+            <div class="food-image-box">
+                <img src="product_4.webp" alt="Fry Chicken Ball">
+                <div class="food-price">$17.85</div>
+                
+                <div class="side-actions">
+                    <button><i class='bx bx-heart'></i></button>
+                    <button><i class='bx bx-cart'></i></button>
+                    <button><i class='bx bx-show'></i></button>
+                </div>
+            </div>
+            <div class="food-info">
+                <h3>Pepperoni Burger</h3>
+                <p>At the heart of our kitchen are bold flavors, high-quality ingredients</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="history-section">
+    <div class="history-container">
+        <div class="history-left">
+            <img src="history.jpg" alt="Giant Burger" class="feature-img">
+        </div>
+
+        <div class="history-right">
+            <span class="sub-title">OUR HISTORY</span>
+            <h2 class="main-title">A HISTORY OF RESTAURANT</h2>
+            <div class="title-underline white">
+                <img src="title-shape.png" alt="underline">
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-text">
+                        <span class="year">1998</span>
+                        <h3>Evolution of Restaurants</h3>
+                        <p>At the heart of our kitchen are bold flavors, high-quality ingredients, and a commitment to consistency.</p>
+                    </div>
+                    <div class="timeline-img">
+                        <img src="product_1.webp" alt="1998 History">
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-text">
+                        <span class="year">2016</span>
+                        <h3>Fine Dining & the Concept</h3>
+                        <p>At the heart of our kitchen are bold flavors, high-quality ingredients, and a commitment to consistency.</p>
+                    </div>
+                    <div class="timeline-img">
+                        <img src="product_2.webp" alt="2016 History">
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-text">
+                        <span class="year">2025</span>
+                        <h3>Modern Fast Food Origins</h3>
+                        <p>At the heart of our kitchen are bold flavors, high-quality ingredients, and a commitment to consistency.</p>
+                    </div>
+                    <div class="timeline-img">
+                        <img src="product_3.webp" alt="2025 History">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-wave-divider">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C49.1,16.89,103.55,41,170.1,53.25c63,11.53,99.11,10.61,151.29,3.19Z" class="shape-fill"></path>
+        </svg>
+    </div>
+</section>
+
+<section class="menu-card-section">
+    <div class="menu-header">
+        <span class="sub-title">MENU CARD</span>
+        <h2 class="main-title">OUR FAST FOODS <span>MENU CARD</span></h2>
+        <div class="header-divider">
+            <div class="title-underline">
+                <img src="title-shape.png" alt="underline">
+            </div>
+        </div>
+    </div>
+
+    <div class="menu-container">
+        <div class="side-arch arch-left">
+            <img src="menu-1.jpg" alt="Menu Side View">
+        </div>
+
+        <div class="menu-center">
+            <div class="menu-tabs">
+                <button class="tab-btn active">Event Creating</button>
+                <button class="tab-btn">Meal Plans</button>
+                <button class="tab-btn">Food Delivery</button>
+                <button class="tab-btn">Diet Plans</button>
+            </div>
+
+            <div class="menu-list-wrapper">
+                
+                <div class="menu-item">
+                    <div class="item-thumb">
+                        <img src="product_1_1-150x150.png" alt="Grill Chicken Pizza">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-title-row">
+                            <h3>Grill Chicken Pizza</h3>
+                            <span class="dotted-leader"></span>
+                            <span class="price">$30.99</span>
+                        </div>
+                        <p>Candied Jerusalem artichokes, truffle</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-thumb">
+                        <img src="product_1_14-150x150.png" alt="Salmon Bagel">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-title-row">
+                            <h3>Salmon Bagel</h3>
+                            <span class="dotted-leader"></span>
+                            <span class="price">$39.85</span>
+                        </div>
+                        <p>Smoky Pepperoni, Melting Cheese</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-thumb">
+                        <img src="product_1_4-150x150.png" alt="Bacon Italian Pizza">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-title-row">
+                            <h3>Bacon Italian Pizza</h3>
+                            <span class="dotted-leader"></span>
+                            <span class="price">$20.99</span>
+                        </div>
+                        <p>Spicy Jalapeño, Creamy Ranch</p>
+                    </div>
+                </div>
+
+                </div>
+        </div>
+
+        <div class="side-arch arch-right">
+            <img src="menu-2.jpg" alt="Menu Side View">
+        </div>
+    </div>
+</section>
+
+<section class="food-gallery">
+  <div class="content-container">
+    
+    <header class="gallery-header">
+      <p class="subtitle">OUR FOOD GALLERY</p>
+      <h1>LET'S SEE OUR FAST FOOD <span>CATEGORY</span></h1>
+      <div class="divider">
+        <span class="line"></span>
+        <span class="dot"></span>
+        <span class="line"></span>
+      </div>
+    </header>
+
+    <div class="carousel-main">
+      <button class="nav-btn left-btn"><span>&#8592;</span></button>
+      
+      <div class="cards-container">
+        <div class="card side-card left">
+          <div class="hover-overlay"></div>
+          <img src="banner1.jpg" alt="Burger">
+        </div>
+
+        <div class="card center-card">
+          <div class="hover-overlay"></div>
+          <img src="banner2.jpg" alt="Wedges">
+        </div>
+
+        <div class="card side-card right">
+          <div class="hover-overlay"></div>
+          <img src="banner3.jpg" alt="Pizza">
+        </div>
+      </div>
+
+      <button class="nav-btn right-btn"><span>&#8594;</span></button>
+    </div>
+    
+  </div>
+</section>
+
+<footer class="main-footer">
+  <div class="footer-top-logo">
+    <div class="line"></div>
+    <div class="logo-box">
+      <img src="pizza.png" alt="Barab Logo" class="floating">
+    </div>
+    <div class="line"></div>
+  </div>
+
+  <div class="footer-content">
+    <div class="footer-column anim-fade-up">
+      <h3>Quick Links</h3>
+      <div class="footer-divider"></div>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Service</a></li>
+        <li><a href="#">Latest Blog</a></li>
+        <li><a href="#">Our Shop</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column center-col anim-fade-up" style="animation-delay: 0.2s;">
+      <div class="opening-card">
+        <div class="clock-icon">&#9202;</div>
+        <h4>We're currently open!</h4>
+        <p>Opening Hours: 8:00AM To 10:00PM</p>
+        
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3405.000000000000!2d75.8000000!3d31.2000000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDEyJzAwLjAiTiA3NcKwNDgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <div class="social-links">
+  <a href="#" class="social-icon"><i class='bx bxl-facebook'></i></a>
+  <a href="#" class="social-icon"><i class='bx bxl-twitter'></i></a>
+  <a href="#" class="social-icon"><i class='bx bxl-instagram'></i></a>
+  <a href="#" class="social-icon"><i class='bx bxl-linkedin'></i></a>
+</div>
+      </div>
+    </div>
+
+    <div class="footer-column anim-fade-up" style="animation-delay: 0.4s;">
+      <h3>Favorite Menus</h3>
+      <div class="footer-divider"></div>
+      <ul>
+        <li><a href="#">Burgers</a></li>
+        <li><a href="#">Crispy Flavors</a></li>
+        <li><a href="#">Breakfast Menu</a></li>
+        <li><a href="#">Desserts</a></li>
+        <li><a href="#">Beverages</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; Copyright 2026 <span class="highlight">Harsh Tantia</span>. All Rights Reserved.</p>
+    <div class="bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Condition</a>
+      <a href="#">Support policy</a>
+    </div>
+  </div>
+</footer>
+</body>
+
+</html>

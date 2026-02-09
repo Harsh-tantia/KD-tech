@@ -1,0 +1,1333 @@
+/* 1. Variables - Restored Sidebar Color to Dark */
+:root {
+    --color-forest: #0B2B26;    
+    --color-gold: #FFC107;      
+    --color-red: #FF0000;      
+    --color-dark: #233D4D;      
+    --color-light: #F5FBE6;
+    --color-teal: #215E61;
+    --color-accent: #FE7F2D;
+    --color-white: #ffffff;
+}
+
+/* 2. Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* 3. Sidebar (EXACT ORIGINAL STYLES) */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 78px;
+    background: var(--color-gold);
+    padding: 6px 14px;
+    z-index: 100;
+    transition: all 0.5s ease;
+}
+
+.sidebar.open { width: 250px; }
+
+.sidebar .logo-details {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.sidebar .logo-details .logo_name {
+    color: var(--color-light);
+    font-size: 20px;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.sidebar.open .logo-details .logo_name { opacity: 1; }
+
+.sidebar .logo-details #btn {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--color-light);
+}
+
+.sidebar i {
+    color: var(--color-light);
+    height: 60px;
+    min-width: 50px;
+    font-size: 22px;
+    text-align: center;
+    line-height: 60px;
+}
+
+.sidebar .nav-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    height: 100%;
+}
+
+.sidebar li {
+    position: relative;
+    margin: 8px 0;
+    list-style: none;
+}
+
+.sidebar input {
+    font-size: 15px;
+    color: var(--color-light);
+    outline: none;
+    height: 50px;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    background: var(--color-red); /* Matches the sample theme */
+}
+
+.sidebar.open input { padding: 0 20px 0 50px; }
+
+.sidebar .bx-search { 
+    position: absolute; 
+    top: 50%; 
+    left: 0; 
+    transform: translateY(-50%); 
+}
+
+.sidebar li a {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+
+.sidebar li a:hover { background: var(--color-light); }
+.sidebar li a:hover i,
+.sidebar li a:hover .links_name { color: var(--color-dark); }
+
+.sidebar li a .links_name {
+    color: var(--color-light);
+    font-size: 15px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.4s;
+}
+
+.sidebar.open li a .links_name {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sidebar li .tooltip {
+    position: absolute;
+    left: calc(100% + 15px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--color-light);
+    color: var(--color-dark);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.sidebar li:hover .tooltip { opacity: 1; }
+.sidebar.open li .tooltip { display: none; }
+
+/* 4. Home Section Main Layout */
+.home-section {
+    position: relative;
+    background: var(--color-forest);
+    min-height: 100vh;
+    left: 78px;
+    width: calc(100% - 78px);
+    transition: all 0.5s ease;
+    overflow: hidden; /* Clips the big circle */
+}
+
+.sidebar.open ~ .home-section {
+    left: 250px;
+    width: calc(100% - 250px);
+}
+
+/* Dashboard Logo beside Sidebar */
+.dashboard-logo {
+    position: absolute;
+    top: 20px;
+    left: 30px; 
+    height: 100px;
+    z-index: 20;
+}
+
+/* 5. Banner & Content Styling */
+.banner {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    position: relative;
+    z-index: 2;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 5;
+    color: white;
+    max-width: 700px;
+}
+
+h1.hero-title.slideinup {
+    font-family: 'Arial Black', 'Impact', sans-serif;
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 25px;
+}
+
+.banner-content p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 450px;
+    margin-bottom: 35px;
+    opacity: 0.9;
+}
+
+/* 6. Buttons */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s ease;
+}
+
+.btn.order { background: var(--color-red); color: white; }
+.btn.contact { background: transparent; border: 1.5px solid white; color: white; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+/* 7. Large Right Semi-Circle Plate */
+.right-circle-wrapper {
+    position: absolute;
+    right: -15%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.yellow-border-circle {
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    border: 20px solid var(--color-gold);
+    overflow: hidden;
+    background: #fff;
+}
+
+.yellow-border-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease-in-out;
+}
+
+/* 8. Bottom Thumbnails */
+.bottom-thumbnails {
+    position: absolute;
+    bottom: 30px;
+    left: 45%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+}
+
+.thumb {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.thumb img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+.thumb.active {
+    border-color: var(--color-gold);
+    transform: scale(1.1);
+}
+
+.thumb.dotted { border-style: dotted; border-color: var(--color-gold); }
+
+/* 9. Social Icons */
+.social-icons {
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 10;
+}
+
+.social-icons a { color: white; font-size: 24px; transition: 0.3s; }
+.social-icons a:hover { color: var(--color-gold); }
+
+/* Category Section Styling */
+.category-section {
+    padding: 80px 5%;
+    background: #fff;
+    text-align: center;
+}
+
+.category-header .sub-title {
+    color: var(--color-gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.category-header .main-title {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 40px;
+    color: #1a1a1a;
+    margin: 10px 0 30px;
+    text-transform: uppercase;
+}
+
+.category-header .main-title span {
+    color: var(--color-red);
+}
+
+/* Arched Cards */
+.category-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+}
+
+.category-grid {
+    display: flex;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.category-card {
+    background: #F7F5F0;
+    width: 200px;
+    padding: 40px 20px;
+    border-radius: 100px 100px 0 0; /* Creates the arch */
+    transition: 0.3s;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Ripped Paper Effect Bottom */
+.category-card::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-image: radial-gradient(circle at 10px -5px, transparent 12px, #F7F5F0 13px);
+    background-size: 20px 20px;
+}
+
+
+.category-card .card-img {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.category-card .card-img img {
+    max-width: 100%;
+    transform: scale(1.2); /* Makes food pop out */
+}
+
+.category-card h3 {
+    font-size: 18px;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.category-card p {
+    font-size: 13px;
+    color: #777;
+}
+
+/* Navigation Buttons */
+.nav-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--color-red);
+    color: #fff;
+    border: none;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: var(--color-dark);
+}
+/* --- About Section Container --- */
+.about-section {
+    padding: 120px 8%;
+    background: #ffffff;
+    overflow: hidden;
+    position: relative;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Pushes content to the right */
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- Left Side: Image Area --- */
+.about-images {
+    flex: 1.3;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-pizza {
+    width: 75vh; /* Preserved size */
+    cursor: pointer;
+    z-index: 2;
+    filter: drop-shadow(0 20px 50px rgba(0,0,0,0.15));
+}
+
+.front-plate {
+    position: absolute;
+    bottom: -10%;
+    right: 15%;
+    width: 380px;
+    z-index: 3;
+}
+
+/* --- Right Side: Content Area --- */
+.about-content {
+    flex: 1;
+    padding-left: 20px;
+    text-align: left;
+}
+
+.about-content .sub-title {
+    color: #FF0000; /* Exact Red from Image */
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.about-content h2 {
+    font-family: 'Arial Black', sans-serif; /* Thick, heavy font */
+    font-size: 47px; 
+    line-height: 1.1;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    margin-bottom: 25px;    
+}
+
+.about-content h2 span {
+    color: #FF0000; /* Red "RESTAURANT" */
+}
+
+.about-content p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #666666;
+    margin-bottom: 35px;
+    max-width: 520px;
+}
+
+/* --- Owner Info Styling --- */
+/* --- Owner Information Block --- */
+.owner-info {
+    margin-top: 30px;
+    margin-bottom: 35px;
+    text-align: left; /* Ensures it stays aligned with the text above */
+}
+
+.owner-info h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px; 
+    font-weight: 900; /* Extra Bold for the name */
+    color: #1a1a1a;
+    margin-bottom: 2px;
+    letter-spacing: -0.5px;
+}
+
+.owner-info span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #888888; /* Lighter grey for the title */
+    display: block;
+    text-transform: capitalize;
+}
+
+/* --- The Red Brush/Slanted Button --- */
+.btn-red-shape {
+    background-color: #FF0000;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 18px 45px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    
+    /* This creates the slanted "brush" look from the image */
+    clip-path: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%);
+    display: inline-block;
+}
+
+.btn-red-shape:hover {
+    background-color: #D60000;
+    transform: scale(1.05) translateX(10px);
+}
+
+/* --- Animations --- */
+.wavy {
+    animation: floatWave 5s ease-in-out infinite;
+}
+
+@keyframes floatWave {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(2deg); }
+}
+
+.fast-spin {
+    animation: fullSpin 2s linear !important;
+}
+
+@keyframes fullSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(1080deg); }
+}
+
+/* Decorations */
+.floating-leaf {
+    position: absolute;
+    width: 100px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.btn-red-shape {
+    /* Colors & Typography */
+    background-color: #FF0000; /* High-intensity red */
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    
+    /* Sizing & Alignment */
+    padding: 18px 45px;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    position: relative;
+    transition: all 0.3s ease;
+
+    /* The Shape: This creates the slanted/distorted edges */
+    clip-path: polygon(7% 0%, 100% 0%, 93% 100%, 0% 100%);
+}
+
+.btn-red-shape:hover {
+    background-color: #D60000; /* Darker red on hover */
+    transform: scale(1.05) translateX(10px); /* Slight pop and slide effect */
+    box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+}
+
+/* Optional: Add a slight tilt to make it look more organic */
+.btn-red-shape:active {
+    transform: scale(0.98);
+}
+
+.delicious-section {
+    padding: 80px 5%;
+    background-color: #fcfaf3;
+    text-align: center;
+}
+
+.fastfood-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+}
+
+.food-card {
+    width: 280px;
+    background: transparent; /* Card itself is invisible */
+    transition: all 0.3s ease;
+}
+
+/* TOP IMAGE CONTAINER - The one with the shape */
+/* --- Updated Image Container with Floating --- */
+.food-image-box {
+    background: #ffffff;
+    padding: 60px 30px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.4s ease;
+    border-radius: 20px 20px 20px 20px / 50px 50px 50px 50px;
+    margin-bottom: 30px;
+    
+    /* Add the floating animation here */
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+/* --- Staggered Animation Delays --- */
+/* This makes the cards move at different times */
+.fastfood-grid .food-card:nth-child(2) .food-image-box {
+    animation-delay: 0.5s;
+}
+.fastfood-grid .food-card:nth-child(3) .food-image-box {
+    animation-delay: 1s;
+}
+.fastfood-grid .food-card:nth-child(4) .food-image-box {
+    animation-delay: 1.5s;
+}
+
+/* --- Floating Keyframes --- */
+@keyframes cardFloat {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px); /* Drifts upward */
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* --- Pause Animation on Hover --- */
+.food-card:hover .food-image-box {
+    animation-play-state: paused; /* Stops moving when the user wants to click */
+    background: #ffc107; /* Your yellow hover color */
+}
+
+/* Hover: Only the image container turns yellow */
+.food-card:hover .food-image-box {
+    background: #ffc107;
+}
+
+.food-image-box img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    z-index: 1;
+}
+
+/* PRICE BUTTON - Resting half-on-half */
+.food-price {
+    position: absolute;
+    bottom: -20px; /* Moves it halfway down out of the box */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffc107; /* Starts yellow or orange */
+    color: #fff;
+    font-weight: 800;
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-size: 16px;
+    z-index: 10;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+}
+
+/* Button Hover: Turns Red */
+.food-price:hover {
+    background: #ff0000;
+    cursor: pointer;
+}
+
+/* CONTENT AREA - Below the container */
+.food-info {
+    margin-top: 10px;
+}
+
+.food-info h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.food-info p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+/* SIDE ACTIONS */
+.side-actions {
+    position: absolute;
+    right: 15px;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: 0.3s ease;
+    z-index: 5;
+}
+
+.food-card:hover .side-actions {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.side-actions button {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- History Section Layout --- */
+.history-section {
+    width: 100%;
+    background: #FFC107; /* The bright yellow background */
+    overflow: hidden;
+    position: relative;
+    /* Added padding-bottom to give the wave space so it doesn't cover your text */
+    padding-bottom: 70px; 
+}
+
+.history-container {
+    display: flex;
+    min-height: 80vh;
+}
+
+/* Left Side: Image */
+.history-left {
+    flex: 1;
+    position: relative;
+}
+
+.feature-img {
+    width: 100%;
+    height: 104%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Right Side: Content */
+.history-right {
+    flex: 1;
+    padding: 80px 5%;
+    color: #fff;
+}
+
+.history-right .sub-title {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+.history-right h2 {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 40px;
+    color: #fff;
+    margin: 10px 0 30px;
+}
+
+/* Timeline Items */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.timeline-text {
+    flex: 2;
+}
+
+.timeline-text .year {
+    font-size: 24px;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.4);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.timeline-text h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.timeline-text p {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* Small Thumbnail Images */
+.timeline-img {
+    flex: 1;
+}
+
+.timeline-img img {
+    width: 120px;
+    height: 120px;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+/* --- THE WAVE PART ADDED BELOW --- */
+.custom-wave-divider {
+    position: absolute;
+    /* Negative bottom pushes the wave down to hide the yellow edge */
+    bottom: -1px; 
+    left: 0;
+    width: 100%;
+    /* Remove height from container to let SVG define it */
+    overflow: hidden;
+    line-height: 0;
+    z-index: 10;
+}
+
+.custom-wave-divider svg {
+    position: relative;
+    display: block; /* Removes tiny white space at the bottom */
+    width: calc(100% + 1.3px); /* Prevents vertical gaps on sides */
+    height: 80px;
+}
+
+.custom-wave-divider .shape-fill {
+    fill: #FFFFFF; /* Must match the background of the section BELOW */
+}
+
+/* SECTION STYLING */
+.menu-card-section {
+    background: #FFFFFF;
+    padding: 80px 5% 100px;
+    margin-top: -2px; /* Pulls up to hide gap from the wave above */
+    position: relative;
+}
+
+/* HEADER CENTERING */
+.menu-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.menu-header .sub-title {
+    color: #ffc107;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.menu-header .main-title {
+    font-size: 40px;
+    font-weight: 900;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.menu-header .main-title span {
+    color: #ff0000; /* Highlighted Red text */
+}
+
+.header-divider {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+/* MAIN LAYOUT */
+.menu-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* SIDE ARCHES */
+.side-arch {
+    flex: 1;
+    max-width: 320px;
+    height: 500px;
+    overflow: hidden;
+}
+
+.arch-left {
+    border-radius: 200px 200px 0 0; /* Rounded Top */
+}
+
+.arch-right {
+    border-radius: 0 0 200px 200px; /* Rounded Bottom */
+    transform: translateY(50px); /* Offsets image downward */
+}
+
+.side-arch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CENTER COLUMN & TABS */
+.menu-center {
+    flex: 2;
+    max-width: 600px;
+}
+
+.menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    background: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.tab-btn.active, .tab-btn:hover {
+    background: #FF0000;
+    color: #fff;
+    border-color: #FF0000;
+}
+
+/* SCROLLABLE LIST AREA */
+.menu-list-wrapper {
+    max-height: 450px;
+    overflow-y: auto;
+    padding-right: 15px;
+}
+
+/* Scrollbar Styling */
+.menu-list-wrapper::-webkit-scrollbar {
+    width: 4px;
+}
+.menu-list-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.menu-list-wrapper::-webkit-scrollbar-thumb {
+    background: #ffc107;
+    border-radius: 10px;
+}
+
+/* MENU ITEMS */
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.item-thumb img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.item-title-row h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* THE DOTTED LINE */
+.dotted-leader {
+    flex: 1;
+    border-bottom: 2px dotted #ffc107;
+    position: relative;
+    top: -5px;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.item-details p {
+    font-size: 13px;
+    color: #777;
+    margin: 5px 0 0;
+}
+
+.gallery-section {
+    background-color: #f9f5eb; /* Matching the light cream bg in your image */
+    padding: 100px 0;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Header Styling */
+.gallery-header .sub-title {
+    color: #ffc107;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.gallery-header .main-title {
+    font-size: 38px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.gallery-header .main-title span {
+    color: #e10a0a;
+}
+.food-gallery {
+  /* Updated Background Color */
+  --bg-color: #fdf5e6; 
+  --accent-red: #ff3b3b;
+  --tint-yellow: rgba(255, 215, 0, 0.4);
+  
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Impact', 'Arial Narrow Bold', sans-serif;
+  overflow: hidden;
+}
+
+.content-container {
+  text-align: center;
+  width: 100%;
+}
+
+.gallery-header h1 {
+  font-size: 2.8rem;
+  margin: 5px 0;
+  letter-spacing: 1px;
+}
+
+.gallery-header h1 span { color: var(--accent-red); }
+.subtitle { color: #e67e22; font-size: 0.9rem; letter-spacing: 2px; }
+
+/* Carousel Layout */
+.carousel-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+  padding: 60px 0;
+}
+
+.cards-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 300px;
+  height: 380px;
+  position: relative;
+  transition: transform 0.4s ease, z-index 0s;
+  cursor: pointer;
+  margin: 0 -20px; /* Overlap effect */
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* 3D Shapes */
+.left { transform: rotateY(25deg) scale(0.9); z-index: 1; }
+.center-card { transform: scale(1.1); z-index: 3; }
+.right { transform: rotateY(-25deg) scale(0.9); z-index: 1; }
+
+/* --- NEW HOVER LOGIC --- */
+
+/* Yellow tint hidden by default */
+.hover-overlay {
+  position: absolute;
+  top: 0; left: 0; 
+  width: 100%; height: 100%;
+  background-color: var(--tint-yellow);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+  pointer-events: none; /* Allows click through to the card */
+}
+
+/* Show tint when hovering the specific card */
+.card:hover .hover-overlay {
+  opacity: 1;
+}
+
+/* Buttons appear on section hover */
+.nav-btn {
+  background: var(--accent-red);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s;
+  z-index: 10;
+  margin: 0 30px;
+}
+
+.food-gallery:hover .nav-btn {
+  opacity: 1;
+}
+
+.nav-btn:hover {
+  transform: scale(1.2);
+  background: #000; /* Turns black or darker red on hover */
+}
+
+:root {
+  --dark-green: #062b21;
+  --gold: #ffc107;
+  --light-text: #bdc3c7;
+}
+
+.main-footer {
+  background-color: var(--dark-green);
+  color: white;
+  padding: 60px 0 20px 0;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 1. Header Logo & Lines */
+.footer-top-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+.footer-top-logo .line {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  flex-grow: 1;
+  margin: 0 20px;
+}
+
+.logo-box img {
+  width: 120px;
+}
+
+/* 2. Main Layout */
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer-column h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.footer-divider {
+  width: 50px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 20px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+  color: var(--light-text);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: var(--gold);
+  padding-left: 10px;
+}
+
+/* 3. Center Opening Card & Map */
+.opening-card {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 40px;
+  padding: 30px;
+  text-align: center;
+  background: rgba(255,255,255,0.02);
+  transition: transform 0.4s;
+}
+
+.opening-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.map-container {
+  margin: 20px 0;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+/* 4. Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.floating {
+  animation: float 4s ease-in-out infinite;
+}
+
+.anim-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 0.8rem;
+  color: var(--light-text);
+}
+
+.highlight { color: var(--gold); }
+.bottom-links a {
+  margin-left: 15px;
+  color: var(--light-text);
+  text-decoration: none;
+}
