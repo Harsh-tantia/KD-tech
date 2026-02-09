@@ -59,6 +59,7 @@ setInterval(() => {
     changeImage(currentIndex);
 }, 3000);
 
+
 document.addEventListener("DOMContentLoaded", () => {
     const pizza = document.querySelector('.main-pizza');
 
@@ -76,3 +77,4 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 2000); 
     });
 });
+
