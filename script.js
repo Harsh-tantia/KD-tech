@@ -58,3 +58,21 @@ setInterval(() => {
     }
     changeImage(currentIndex);
 }, 3000);
+
+document.addEventListener("DOMContentLoaded", () => {
+    const pizza = document.querySelector('.main-pizza');
+
+    pizza.addEventListener('click', () => {
+        // 1. Remove wavy motion
+        pizza.classList.remove('wavy');
+        
+        // 2. Add fast spin
+        pizza.classList.add('fast-spin');
+
+        // 3. After 2 seconds, go back to wavy
+        setTimeout(() => {
+            pizza.classList.remove('fast-spin');
+            pizza.classList.add('wavy');
+        }, 2000); 
+    });
+});
